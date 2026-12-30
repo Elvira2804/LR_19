@@ -1,5 +1,6 @@
 #define _CRT_SECURE_NO_WARNINGS
 #include <stdio.h>
+#include <locale.h>
 #include <math.h>
 
 #define PI 3.14159265358979323846
@@ -19,8 +20,6 @@ struct Flight {
 };
 typedef struct Flight Flight;
 
-/* ==================== ПРОТОТИПЫ ФУНКЦИЙ ==================== */
-
 /* Прототипы для Задания 1 */
 int write_int_to_file(char fname[], char mode[], int val);
 int append_double_to_file(char fname[], char mode[], double val);
@@ -33,6 +32,7 @@ int tabulate_to_file(char fname[], char mode[], double x_start, double x_end, do
 int writefile(char* fname, Flight* flights, int size);
 
 int main() {
+    setlocale(LC_CTYPE, "ru_RU.UTF-8");
     /* Переменные для Задания 1 */
     char num_fname[20] = "number.txt";
 
@@ -45,8 +45,6 @@ int main() {
     char fl_fname[30] = "flights.txt";
     Flight flights[MAX_FLIGHTS];
     int n, i;
-
-    printf("========== ЛАБОРАТОРНАЯ РАБОТА 19 ==========\n\n");
 
     /* ЗАДАНИЕ 1 */
     printf("--- ЗАДАНИЕ 1 (Работа с number.txt) ---\n");
